@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://foodbridge.com/soap" targetNamespace="http://foodbridge.com/soap" elementFormDefault="qualified">
+  <xs:complexType name="DonationType"><xs:sequence><xs:element name="id" type="xs:long"/><xs:element name="donorName" type="xs:string"/><xs:element name="foodName" type="xs:string"/><xs:element name="category" type="xs:string"/><xs:element name="quantityKg" type="xs:double"/><xs:element name="expiryDate" type="xs:string"/><xs:element name="pickupAddress" type="xs:string"/><xs:element name="status" type="xs:string"/><xs:element name="reservedBy" type="xs:string" minOccurs="0"/></xs:sequence></xs:complexType>
+  <xs:complexType name="UserType"><xs:sequence><xs:element name="id" type="xs:long"/><xs:element name="fullName" type="xs:string"/><xs:element name="email" type="xs:string"/><xs:element name="role" type="xs:string"/></xs:sequence></xs:complexType>
+  <xs:element name="publishDonationRequest"><xs:complexType><xs:sequence><xs:element name="donorName" type="xs:string"/><xs:element name="foodName" type="xs:string"/><xs:element name="category" type="xs:string"/><xs:element name="quantityKg" type="xs:double"/><xs:element name="expiryDate" type="xs:string"/><xs:element name="pickupAddress" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="publishDonationResponse"><xs:complexType><xs:sequence><xs:element name="donation" type="tns:DonationType"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="getAvailableDonationsRequest"><xs:complexType><xs:sequence></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="getAvailableDonationsResponse"><xs:complexType><xs:sequence><xs:element name="donation" type="tns:DonationType" minOccurs="0" maxOccurs="unbounded"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="reserveDonationRequest"><xs:complexType><xs:sequence><xs:element name="donationId" type="xs:long"/><xs:element name="charityName" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="reserveDonationResponse"><xs:complexType><xs:sequence><xs:element name="donation" type="tns:DonationType"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="registerUserRequest"><xs:complexType><xs:sequence><xs:element name="fullName" type="xs:string"/><xs:element name="email" type="xs:string"/><xs:element name="password" type="xs:string"/><xs:element name="role" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="registerUserResponse"><xs:complexType><xs:sequence><xs:element name="user" type="tns:UserType"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="authenticateUserRequest"><xs:complexType><xs:sequence><xs:element name="email" type="xs:string"/><xs:element name="password" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="authenticateUserResponse"><xs:complexType><xs:sequence><xs:element name="user" type="tns:UserType"/></xs:sequence></xs:complexType></xs:element>
+</xs:schema>

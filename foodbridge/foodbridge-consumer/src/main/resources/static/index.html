@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoodBridge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="index.html">FoodBridge</a><nav><span id="who"></span><a id="account" class="pill" href="account.html">Log in or register</a><button id="logout" class="pill" hidden>Log out</button></nav></header>
+<div class="hero"><div><h1>Good food, passed on before it expires</h1>
+<p>Donors share their surplus. Charities reserve it and bring it to people who need it.</p>
+<a class="cta" href="#donations">See available food</a></div>
+<div class="photos"><img src="images/breakfast.jpg" alt="Breakfast plate with egg toast, fruit and coffee"><img src="images/pancakes.jpg" alt="Pancakes with berries"><img src="images/toast.jpg" alt="Strawberry toast with a matcha drink"></div></div>
+<main>
+<section id="publish" class="split" hidden><div><h2>Publish a donation</h2><p>Tell charities what you have and where to collect it.</p></div>
+<form id="publishForm" class="card two">
+<label class="wide">Food name<input name="foodName" placeholder="Fresh bread" required></label>
+<label>Category<select name="category"><option value="BAKERY">Bakery</option><option value="PRODUCE">Fruit and vegetables</option><option value="DAIRY">Dairy</option><option value="PREPARED_MEALS">Prepared meals</option><option value="DRY_GOODS">Dry goods</option></select></label>
+<label>Quantity (kg)<input name="quantityKg" type="number" min="0.1" step="0.1" required></label>
+<label>Expiry date<input name="expiryDate" type="date" required></label>
+<label>Pickup address<input name="pickupAddress" placeholder="Street, city" required></label>
+<button class="wide">Publish donation</button></form></section>
+<section id="donations"><h2>Available donations <span id="count"></span></h2><ul id="list"></ul></section>
+</main>
+<p id="msg" role="status"></p><footer>FoodBridge connects donors with charities to reduce food waste.</footer><script src="app.js"></script></body></html>

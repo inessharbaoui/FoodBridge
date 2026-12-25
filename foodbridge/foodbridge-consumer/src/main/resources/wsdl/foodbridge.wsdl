@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://foodbridge.com/soap" targetNamespace="http://foodbridge.com/soap">
+<wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://foodbridge.com/soap" targetNamespace="http://foodbridge.com/soap" elementFormDefault="qualified">
+  <xs:complexType name="DonationType"><xs:sequence><xs:element name="id" type="xs:long"/><xs:element name="donorName" type="xs:string"/><xs:element name="foodName" type="xs:string"/><xs:element name="category" type="xs:string"/><xs:element name="quantityKg" type="xs:double"/><xs:element name="expiryDate" type="xs:string"/><xs:element name="pickupAddress" type="xs:string"/><xs:element name="status" type="xs:string"/><xs:element name="reservedBy" type="xs:string" minOccurs="0"/></xs:sequence></xs:complexType>
+  <xs:complexType name="UserType"><xs:sequence><xs:element name="id" type="xs:long"/><xs:element name="fullName" type="xs:string"/><xs:element name="email" type="xs:string"/><xs:element name="role" type="xs:string"/></xs:sequence></xs:complexType>
+  <xs:element name="publishDonationRequest"><xs:complexType><xs:sequence><xs:element name="donorName" type="xs:string"/><xs:element name="foodName" type="xs:string"/><xs:element name="category" type="xs:string"/><xs:element name="quantityKg" type="xs:double"/><xs:element name="expiryDate" type="xs:string"/><xs:element name="pickupAddress" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="publishDonationResponse"><xs:complexType><xs:sequence><xs:element name="donation" type="tns:DonationType"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="getAvailableDonationsRequest"><xs:complexType><xs:sequence></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="getAvailableDonationsResponse"><xs:complexType><xs:sequence><xs:element name="donation" type="tns:DonationType" minOccurs="0" maxOccurs="unbounded"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="reserveDonationRequest"><xs:complexType><xs:sequence><xs:element name="donationId" type="xs:long"/><xs:element name="charityName" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="reserveDonationResponse"><xs:complexType><xs:sequence><xs:element name="donation" type="tns:DonationType"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="registerUserRequest"><xs:complexType><xs:sequence><xs:element name="fullName" type="xs:string"/><xs:element name="email" type="xs:string"/><xs:element name="password" type="xs:string"/><xs:element name="role" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="registerUserResponse"><xs:complexType><xs:sequence><xs:element name="user" type="tns:UserType"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="authenticateUserRequest"><xs:complexType><xs:sequence><xs:element name="email" type="xs:string"/><xs:element name="password" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="authenticateUserResponse"><xs:complexType><xs:sequence><xs:element name="user" type="tns:UserType"/></xs:sequence></xs:complexType></xs:element>
+</xs:schema>
+
+</wsdl:types>
+<wsdl:message name="publishDonationRequest"><wsdl:part name="publishDonationRequest" element="tns:publishDonationRequest"/></wsdl:message>
+<wsdl:message name="publishDonationResponse"><wsdl:part name="publishDonationResponse" element="tns:publishDonationResponse"/></wsdl:message>
+<wsdl:message name="getAvailableDonationsRequest"><wsdl:part name="getAvailableDonationsRequest" element="tns:getAvailableDonationsRequest"/></wsdl:message>
+<wsdl:message name="getAvailableDonationsResponse"><wsdl:part name="getAvailableDonationsResponse" element="tns:getAvailableDonationsResponse"/></wsdl:message>
+<wsdl:message name="reserveDonationRequest"><wsdl:part name="reserveDonationRequest" element="tns:reserveDonationRequest"/></wsdl:message>
+<wsdl:message name="reserveDonationResponse"><wsdl:part name="reserveDonationResponse" element="tns:reserveDonationResponse"/></wsdl:message>
+<wsdl:message name="registerUserRequest"><wsdl:part name="registerUserRequest" element="tns:registerUserRequest"/></wsdl:message>
+<wsdl:message name="registerUserResponse"><wsdl:part name="registerUserResponse" element="tns:registerUserResponse"/></wsdl:message>
+<wsdl:message name="authenticateUserRequest"><wsdl:part name="authenticateUserRequest" element="tns:authenticateUserRequest"/></wsdl:message>
+<wsdl:message name="authenticateUserResponse"><wsdl:part name="authenticateUserResponse" element="tns:authenticateUserResponse"/></wsdl:message>
+<wsdl:portType name="FoodBridgePort">
+<wsdl:operation name="publishDonation"><wsdl:input message="tns:publishDonationRequest"/><wsdl:output message="tns:publishDonationResponse"/></wsdl:operation>
+<wsdl:operation name="getAvailableDonations"><wsdl:input message="tns:getAvailableDonationsRequest"/><wsdl:output message="tns:getAvailableDonationsResponse"/></wsdl:operation>
+<wsdl:operation name="reserveDonation"><wsdl:input message="tns:reserveDonationRequest"/><wsdl:output message="tns:reserveDonationResponse"/></wsdl:operation>
+<wsdl:operation name="registerUser"><wsdl:input message="tns:registerUserRequest"/><wsdl:output message="tns:registerUserResponse"/></wsdl:operation>
+<wsdl:operation name="authenticateUser"><wsdl:input message="tns:authenticateUserRequest"/><wsdl:output message="tns:authenticateUserResponse"/></wsdl:operation>
+</wsdl:portType>
+<wsdl:binding name="FoodBridgePortSoap11" type="tns:FoodBridgePort"><soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+<wsdl:operation name="publishDonation"><soap:operation soapAction=""/><wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output></wsdl:operation>
+<wsdl:operation name="getAvailableDonations"><soap:operation soapAction=""/><wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output></wsdl:operation>
+<wsdl:operation name="reserveDonation"><soap:operation soapAction=""/><wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output></wsdl:operation>
+<wsdl:operation name="registerUser"><soap:operation soapAction=""/><wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output></wsdl:operation>
+<wsdl:operation name="authenticateUser"><soap:operation soapAction=""/><wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output></wsdl:operation>
+</wsdl:binding>
+<wsdl:service name="FoodBridgePortService"><wsdl:port name="FoodBridgePortSoap11" binding="tns:FoodBridgePortSoap11"><soap:address location="http://localhost:8090/ws"/></wsdl:port></wsdl:service>
+</wsdl:definitions>

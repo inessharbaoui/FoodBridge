@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoodBridge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="index.html">FoodBridge</a><nav><span id="who"></span><a id="account" class="pill" href="account.html">Log in or register</a><button id="logout" class="pill" hidden>Log out</button></nav></header>
+<div class="banner"><img src="images/toast.jpg" alt=""><img src="images/breakfast.jpg" alt=""><img src="images/pancakes.jpg" alt=""></div>
+<main class="auth">
+<section><h1>Welcome back</h1><p>Log in to publish or reserve food.</p>
+<form id="loginForm" class="card">
+<label>Email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Log in</button></form></section>
+<section class="join"><h2>New to FoodBridge?</h2><p>Create an account in a minute.</p>
+<form id="registerForm" class="card">
+<label>Name<input name="fullName" required></label>
+<label>Email<input name="email" type="email" required></label>
+<label>Password (8 to 64 characters)<input name="password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></label>
+<label>I am a<select name="role"><option value="DONOR">Donor</option><option value="CHARITY">Charity</option><option value="VOLUNTEER">Volunteer</option></select></label>
+<button>Create account</button></form></section>
+</main>
+<p id="msg" role="status"></p><footer>FoodBridge connects donors with charities to reduce food waste.</footer><script src="app.js"></script></body></html>
